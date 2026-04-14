@@ -225,8 +225,8 @@
         "Typecheck passes"
       ],
       "priority": 17,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "TitleAgent (implemented in US-015) generates 3+ title options, streams via SSE delta events, done event contains structured titles array"
     },
     {
       "id": "US-018",
@@ -238,8 +238,8 @@
         "Typecheck passes"
       ],
       "priority": 18,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Implemented POST /api/tasks/{task_id}/title accepting selected_title or custom_title, validates task in TITLES state, transitions to TITLE_SELECTED"
     },
     {
       "id": "US-019",
@@ -251,8 +251,8 @@
         "Typecheck passes"
       ],
       "priority": 19,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "OutlineAgent (implemented in US-015) generates 3-5 section outline, streams via SSE events, validates section count in range"
     },
     {
       "id": "US-020",
@@ -264,8 +264,8 @@
         "Typecheck passes"
       ],
       "priority": 20,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Implemented PUT /api/tasks/{task_id}/outline accepting outline_json, validates state outline/outline_editing, updates task; POST /api/tasks/{task_id}/outline/ai-edit triggers AI modification (placeholder)"
     },
     {
       "id": "US-021",
