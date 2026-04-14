@@ -10,6 +10,8 @@ dependencies = [
     "httpx",
     "asyncpg",
     "sqlalchemy[asyncio]",
+    "alembic>=1.18.4",
+    "cos-python-sdk-v5",
 ]
 
 [tool.uv]
