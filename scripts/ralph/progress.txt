@@ -40,4 +40,111 @@ Started: 2026年04月14日 11:41:42
   - Use Pydantic Generic[T] for type-safe response models
   - Error code enum follows HTTP status code convention (4xx for client errors, 5xx for server errors)
   - Business error codes are distinct from HTTP status codes
+
+## 2026/04/14 16:00 - US-004
+- Implemented global exception handlers
+- Created `backend/src/daily_hot_article/exceptions.py` with:
+  - validation_exception_handler: maps 422 to unified ErrorResponse
+  - http_exception_handler: maps HTTP exceptions to unified structure
+  - general_exception_handler: maps 500 without leaking stack info, logs internally
+- Updated main.py to register handlers
+- Files changed: `backend/src/daily_hot_article/exceptions.py`, `backend/src/daily_hot_article/main.py`, `scripts/ralph/prd.json`
+- **Learnings for future iterations:**
+  - FastAPI/Starlette exception handler type annotations have known mismatch; use # type: ignore[arg-type]
+  - Use logging.error with exc_info=True for debugging internal errors
+  - Exception handlers must return JSONResponse compatible types
+
+## 2026/04/14 16:15 - US-005
+- Implemented DashScope OpenAI-compatible client wrapper
+- Created `backend/src/daily_hot_article/llm_client.py`:
+  - DashScopeSettings: pydantic-settings for env vars (DASHSCOPE_BASE_URL, DASHSCOPE_API_KEY, DASHSCOPE_DEFAULT_MODEL)
+  - DashScopeClient: async httpx client with 60s timeout, chat_completions and chat_completions_stream methods
+- Added httpx dependency to pyproject.toml
+- Files changed: `backend/pyproject.toml`, `backend/uv.lock`, `backend/src/daily_hot_article/llm_client.py`, `scripts/ralph/prd.json`
+- **Learnings for future iterations:**
+  - httpx streaming requires creating a new client with stream param, not adding it to existing request
+  - Use pydantic Field with alias for environment variable mapping
+  - response.json() return type annotation needs # type: ignore[no-any-return]
+
+## 2026/04/14 16:30 - US-006
+- Implemented SSE event models and queue bridge
+- Created `backend/src/daily_hot_article/sse_events.py`:
+  - SSEEventType enum for all pipeline events (delta, done, error, progress, title_options, etc.)
+  - SSEEvent model with schema_version field
+  - DeltaEvent, DoneEvent, ErrorEvent, ProgressEvent sub-models
+  - Helper functions: create_delta_event, create_done_event, create_error_event, create_progress_event
+  - sse_queue_consumer bridge utility
+- Files changed: `backend/src/daily_hot_article/sse_events.py`, `scripts/ralph/prd.json`
+- **Learnings for future iterations:**
+  - Use TYPE_CHECKING guard for asyncio type hints
+  - SSE format: "data: <json>\n\n" with double newline for end-of-message
+
+## 2026/04/14 16:45 - US-007
+- Implemented PostgreSQL async engine and session dependency
+- Created `backend/src/daily_hot_article/database.py`:
+  - DatabaseSettings with pydantic-settings for DATABASE_URL
+  - get_engine and get_session_factory for singleton pattern
+  - get_db_session as FastAPI dependency for AsyncSession injection
+  - close_db_connection for cleanup
+- Added asyncpg and sqlalchemy[asyncio] dependencies
+- Files changed: `backend/pyproject.toml`, `backend/uv.lock`, `backend/src/daily_hot_article/database.py`, `scripts/ralph/prd.json`
+- **Learnings for future iterations:**
+  - SQLAlchemy async requires asyncpg driver with postgresql+asyncpg:// prefix
+  - Use expire_on_commit=False to keep session usable after commit
+  - Global singleton pattern for engine/session factory to avoid recreating connections
+
+## 2026/04/14 17:00 - US-008
+- Implemented Alembic migration with users table
+- Added alembic dependency, initialized migrations directory
+- Configured alembic.ini with asyncpg driver
+- Updated migrations/env.py to use async engine
+- Created User SQLAlchemy model in models.py
+- Created manual migration: 001_create_users.py with email (unique), password_hash, vip_tier, quota_json, timestamps
+- Files changed: `backend/alembic.ini`, `backend/migrations/`, `backend/src/daily_hot_article/models.py`, `scripts/ralph/prd.json`
+- **Learnings for future iterations:**
+  - Alembic async needs async_engine_from_config with run_async_migrations wrapper
+  - Manually write migration when database is unavailable for autogenerate
+  - Use server_default for defaults that work without ORM
+
+## 2026/04/14 17:15 - US-009
+- Implemented Tencent Cloud COS upload client
+- Created `backend/src/daily_hot_article/cos_client.py`:
+  - COSClient class reading from env vars (COS_SECRET_ID, COS_SECRET_KEY, COS_REGION, COS_BUCKET)
+  - upload_bytes: upload bytes and return accessible URL
+  - upload_file: local file upload with auto content-type detection
+  - delete_object: delete object from bucket
+  - Retry logic for 5xx errors (500, 502, 503, 504)
+- Added cos-python-sdk-v5 dependency
+- Files changed: `backend/pyproject.toml`, `backend/uv.lock`, `backend/mypy.ini`, `backend/src/daily_hot_article/cos_client.py`, `scripts/ralph/prd.json`
+- **Learnings for future iterations:**
+  - Package name is cos-python-sdk-v5 but module name is qcloud_cos
+  - Configure mypy to ignore missing imports for vendor packages
+  - Use os.environ.get for optional env vars without pydantic for simpler type handling
+
+## 2026/04/14 17:25 - US-010
+- Implemented Redis client dependency
+- Created `backend/src/daily_hot_article/redis_client.py`:
+  - RedisClient class reading REDIS_URL from env (default: redis://localhost:6379/0)
+  - connect() creates connection pool, close() releases it
+  - Wrapper methods: get, set, delete, exists, expire, ttl
+  - Global singleton with get_redis_client() and close_redis()
+- Added redis>=5.0.0 dependency
+- Files changed: `backend/pyproject.toml`, `backend/uv.lock`, `backend/src/daily_hot_article/redis_client.py`, `scripts/ralph/prd.json`
+- **Learnings for future iterations:**
+  - redis.asyncio module for async support
+  - Use cast() to satisfy mypy return type requirements with redis client methods
+
+## 2026/04/14 17:40 - US-011 & US-012
+- Implemented user registration and login APIs
+- Created `backend/src/daily_hot_article/auth.py`:
+  - POST /api/auth/register: EmailStr validation, password strength (min 8, upper+lower+digit), bcrypt hashing, 409 on duplicate
+  - POST /api/auth/login: validates credentials, creates session_id stored in Redis with user_id:email, sets HttpOnly cookie
+  - get_current_user_from_request dependency for authenticated routes
+- Updated main.py: include auth_router, lifespan for cleanup
+- Added bcrypt dependency
+- Files changed: `backend/src/daily_hot_article/auth.py`, `backend/src/daily_hot_article/main.py`, `backend/pyproject.toml`, `backend/uv.lock`, `backend/mypy.ini`, `scripts/ralph/prd.json`
+- **Learnings for future iterations:**
+  - SQLAlchemy Column types need explicit int()/str() conversion for Pydantic models
+  - bcrypt returns bytes, need .decode() when storing, .encode() when verifying
+  - lifespan context manager for startup/shutdown cleanup
 ---
