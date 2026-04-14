@@ -1,0 +1,30 @@
+# Ralph Progress Log
+Started: 2026年04月14日 11:41:42
+---
+
+## Codebase Patterns
+- Backend 源码位于 `backend/src/daily_hot_article/`
+- 使用 uv 作为 Python 包管理器，在 Windows 下通过 `python -m uv` 调用
+- hatchling 作为构建后端时，需要创建对应的 `src/<package_name>/` 目录结构
+- 在虚拟环境中运行：`backend/.venv/Scripts/python`；mypy：`backend/mypy.ini`
+- pyproject.toml 中 `requires-python` 使用 `>=3.11` 格式
+
+## 2026/04/14 14:32 - US-001
+- 创建 backend 目录，配置 pyproject.toml（Python >=3.11, fastapi, uvicorn[standard], pydantic-settings）
+- 生成 uv.lock 锁文件
+- 创建 src/daily_hot_article/ 包结构以满足 hatchling 构建要求
+- mypy typecheck 通过
+- Files changed: backend/pyproject.toml, backend/uv.lock, backend/mypy.ini, backend/src/daily_hot_article/__init__.py, prd.json
+- **Learnings for future iterations:**
+  - uv 在 Windows 下需要通过 `python -m uv` 或完整路径调用
+  - hatchling 构建后端需要至少一个 Python 包目录才能正确打包
+  - mypy.ini 中的测试配置 [mypy-tests.*] 在没有 tests 目录时会报警告
+
+## 2026/04/14 11:50 - US-002
+- Implemented FastAPI entry point with `/health` endpoint returning `{"status": "ok"}`
+- Files changed: `backend/src/daily_hot_article/main.py`
+- **Learnings for future iterations:**
+  - App entry point should be `main.py` in `daily_hot_article` package
+  - Typecheck passes with mypy, no issues found
+  - The venv on Windows uses `.venv/Scripts/python` path
+---

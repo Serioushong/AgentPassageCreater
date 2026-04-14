@@ -19,8 +19,8 @@ node_modules/
 frontend/node_modules/
 frontend/dist/
 
-# Upstream Ralph clone (实现脚本已复制到 scripts/ralph)
-ralph/
+# 仅忽略仓库根目录的上游 Ralph 克隆（勿用 `ralph/`，否则会误匹配 `scripts/ralph/`）
+/ralph/
 
 # IDE
 .idea/
@@ -29,3 +29,6 @@ ralph/
 # OS
 Thumbs.db
 .DS_Store
+
+# Ralph 本地状态（由 ralph.sh 写入）
+scripts/ralph/.last-branch
