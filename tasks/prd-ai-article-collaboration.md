@@ -15,7 +15,7 @@
 
 ## 已采纳默认决策（实施前可改）
 
-以下在开放问题未单独开会确认前，作为 PRD 与实现的默认基线；若需调整，请更新本文档与 `prd.json` 对应说明字段。
+以下在开放问题未单独开会确认前，作为 PRD 与实现的默认基线；若需调整，请更新本文档与 `scripts/ralph/prd.json` 对应说明字段。
 
 | 主题 | 默认决策 |
 |------|----------|
@@ -70,7 +70,7 @@
 
 ## 用户故事
 
-以下故事与仓库根目录 `prd.json` 中条目一一对应（便于 Ralph 执行）；验收项须可验证。
+以下故事与 `scripts/ralph/prd.json` 中条目一一对应（便于 Ralph 执行）；验收项须可验证。
 
 ### US-001：uv 与后端依赖骨架
 
@@ -539,5 +539,5 @@
 
 ## 与 Ralph 的衔接
 
-- 执行任务清单以仓库根目录 [`prd.json`](../prd.json) 为准（由本 PRD 转换生成）。
+- 执行任务清单以 [`scripts/ralph/prd.json`](../scripts/ralph/prd.json) 为准（由本 PRD 转换生成；根目录 `prd.json` 可与该文件保持同步）。
 - 建议分支名：`ralph/ai-article-collaboration`（与 `prd.json.branchName` 一致）。

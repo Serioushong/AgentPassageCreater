@@ -10,6 +10,8 @@
 
 ## Windows
 
+本仓库内的 `ralph.sh` 已去掉 `tee /dev/stderr`（部分 Git Bash 环境无该设备文件），输出仍通过 `2>&1` 合并进 Ralph 的完成检测逻辑。
+
 在 **Git Bash** 中从仓库根目录执行：
 
 ```bash
