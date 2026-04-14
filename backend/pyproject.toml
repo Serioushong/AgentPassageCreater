@@ -1,0 +1,22 @@
+[project]
+name = "daily-hot-article"
+version = "0.1.0"
+description = "AI 智能体文章协作内容生成系统"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic-settings",
+]
+
+[tool.uv]
+required-version = ">=0.4"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.20.1",
+]
