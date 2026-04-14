@@ -65,8 +65,8 @@
         "Typecheck passes"
       ],
       "priority": 5,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Implemented DashScopeClient with env var config (base_url, api_key, default_model), async chat_completions with 60s timeout, streaming support"
     },
     {
       "id": "US-006",
