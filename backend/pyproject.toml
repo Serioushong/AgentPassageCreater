@@ -12,6 +12,7 @@ dependencies = [
     "sqlalchemy[asyncio]",
     "alembic>=1.18.4",
     "cos-python-sdk-v5",
+    "redis>=5.0.0",
 ]
 
 [tool.uv]
