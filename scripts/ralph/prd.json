@@ -433,8 +433,8 @@
         "Typecheck passes"
       ],
       "priority": 33,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Implemented GET /api/articles/by-task/{task_id} returns full article data, GET /api/articles/by-task/{task_id}/export supports md|html format"
     },
     {
       "id": "US-034",
