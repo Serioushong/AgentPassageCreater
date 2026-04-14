@@ -276,8 +276,8 @@
         "Typecheck passes"
       ],
       "priority": 21,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Implemented POST /api/tasks/{task_id}/outline/confirm, validates state outline/outline_editing, transitions to BODY state"
     },
     {
       "id": "US-022",

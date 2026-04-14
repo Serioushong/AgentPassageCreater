@@ -12,6 +12,7 @@ from daily_hot_article.auth import router as auth_router
 from daily_hot_article.tasks import router as tasks_router
 from daily_hot_article.title_confirm import router as title_confirm_router
 from daily_hot_article.outline_edit import router as outline_edit_router
+from daily_hot_article.outline_confirm import router as outline_confirm_router
 from daily_hot_article.database import close_db_connection
 from daily_hot_article.redis_client import close_redis
 
@@ -46,6 +47,7 @@ app.include_router(auth_router)
 app.include_router(tasks_router)
 app.include_router(title_confirm_router)
 app.include_router(outline_edit_router)
+app.include_router(outline_confirm_router)
 
 
 @app.get("/health")
