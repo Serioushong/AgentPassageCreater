@@ -28,3 +28,16 @@ Started: 2026年04月14日 11:41:42
   - Typecheck passes with mypy, no issues found
   - The venv on Windows uses `.venv/Scripts/python` path
 ---
+
+## 2026/04/14 15:15 - US-003
+- Implemented unified response models and error code enum
+- Created `backend/src/daily_hot_article/api_response.py` with:
+  - ResponseCode enum (0=Success, 1000-1999 auth, 2000-2999 validation, 3000-3999 resource, 4000-4999 business, 5000-5999 external, 9000-9999 internal)
+  - ResponseModel[T] generic success response model
+  - SuccessResponse[T] and ErrorResponse models
+- Files changed: `backend/src/daily_hot_article/api_response.py`, `scripts/ralph/prd.json`
+- **Learnings for future iterations:**
+  - Use Pydantic Generic[T] for type-safe response models
+  - Error code enum follows HTTP status code convention (4xx for client errors, 5xx for server errors)
+  - Business error codes are distinct from HTTP status codes
+---
