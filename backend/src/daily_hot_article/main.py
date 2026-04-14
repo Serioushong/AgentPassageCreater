@@ -1,5 +1,6 @@
 """FastAPI application entry point"""
 import logging
+from contextlib import asynccontextmanager
 from typing import Any
 
 from fastapi import FastAPI
@@ -7,11 +8,27 @@ from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from daily_hot_article import exceptions
+from daily_hot_article.auth import router as auth_router
+from daily_hot_article.database import close_db_connection
+from daily_hot_article.redis_client import close_redis
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
 
-app = FastAPI(title="DailyHotArticle")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Application lifespan handler."""
+    yield
+    # Cleanup on shutdown
+    await close_redis()
+    await close_db_connection()
+
+
+app = FastAPI(
+    title="DailyHotArticle",
+    lifespan=lifespan,
+)
 
 
 # Register exception handlers
@@ -19,6 +36,10 @@ app = FastAPI(title="DailyHotArticle")
 app.add_exception_handler(RequestValidationError, exceptions.validation_exception_handler)  # type: ignore[arg-type]
 app.add_exception_handler(StarletteHTTPException, exceptions.http_exception_handler)  # type: ignore[arg-type]
 app.add_exception_handler(Exception, exceptions.general_exception_handler)
+
+
+# Include routers
+app.include_router(auth_router)
 
 
 @app.get("/health")

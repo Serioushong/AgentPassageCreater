@@ -145,8 +145,8 @@
         "Typecheck passes"
       ],
       "priority": 11,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Implemented POST /api/auth/register with email validation (EmailStr), password strength validation (min 8 chars, uppercase+lowercase+digit), bcrypt hashing, duplicate email returns 409"
     },
     {
       "id": "US-012",
@@ -158,8 +158,8 @@
         "Typecheck passes"
       ],
       "priority": 12,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Implemented POST /api/auth/login with credential validation, creates random session_id stored in Redis with user_id:email, sets HttpOnly cookie, get_current_user_from_request dependency for auth"
     },
     {
       "id": "US-013",
