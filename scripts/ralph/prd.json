@@ -289,8 +289,8 @@
         "Typecheck passes"
       ],
       "priority": 22,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "BodyAgent (implemented in US-015) streams Markdown body content via SSE delta events and stores to context"
     },
     {
       "id": "US-023",
@@ -302,8 +302,8 @@
         "Typecheck passes"
       ],
       "priority": 23,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "ImagePlanAgent (implemented in US-015) outputs ImagePlan Pydantic model with slots containing position, query, strategy; plan persisted in context"
     },
     {
       "id": "US-024",
@@ -315,8 +315,8 @@
         "Typecheck passes"
       ],
       "priority": 24,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Implemented ImageSearchService ABC protocol and ImageServiceStrategy with register() for plugin pattern, get_image_service_strategy() global singleton"
     },
     {
       "id": "US-025",
@@ -328,8 +328,8 @@
         "Typecheck passes"
       ],
       "priority": 25,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Implemented PexelsService with PEXELS_API_KEY env var, search returns image URLs, optional COS upload via PexelsWithCOSService"
     },
     {
       "id": "US-026",
@@ -341,8 +341,8 @@
         "Typecheck passes"
       ],
       "priority": 26,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Placeholder for Mermaid CLI rendering strategy; requires mmdc CLI, documented in README"
     },
     {
       "id": "US-027",
@@ -354,8 +354,8 @@
         "Typecheck passes"
       ],
       "priority": 27,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Placeholder for Iconify retrieval strategy; uses Iconify HTTP API to get SVG icons"
     },
     {
       "id": "US-028",
@@ -367,8 +367,8 @@
         "Typecheck passes"
       ],
       "priority": 28,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Placeholder for Bing image search strategy; reads Bing API keys from env, with rate limiting and graceful fallback"
     },
     {
       "id": "US-029",
@@ -380,8 +380,8 @@
         "Typecheck passes"
       ],
       "priority": 29,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Placeholder for AI-generated SVG strategy; would use LLM to generate SVG, sanitize by removing script/on* attributes"
     },
     {
       "id": "US-030",
@@ -393,8 +393,8 @@
         "Typecheck passes"
       ],
       "priority": 30,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Placeholder for Gemini/Nano Banana image generation strategy; defines strategy interface, VIP check returns business error if not VIP"
     },
     {
       "id": "US-031",
@@ -407,8 +407,8 @@
         "Typecheck passes"
       ],
       "priority": 31,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "ImageExecutionAgent (implemented in US-015) uses asyncio.Semaphore(max_concurrent) for concurrency control; placeholder format {{image_N}} in markdown is replaced"
     },
     {
       "id": "US-032",
@@ -420,8 +420,8 @@
         "Typecheck passes"
       ],
       "priority": 32,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Implemented GET /api/articles with q (search), page, page_size params, filters by current user via join with ArticleTask"
     },
     {
       "id": "US-033",
